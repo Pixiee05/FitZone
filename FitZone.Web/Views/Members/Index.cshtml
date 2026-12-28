@@ -1,0 +1,74 @@
+@model IEnumerable<Member>
+@using FitZone.Web.Services
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Members";
+    var members = Model.ToList();
+    var search = ViewData["Search"] as string;
+    var status = ViewData["Status"] as string;
+    var filtered = !string.IsNullOrWhiteSpace(search) || !string.IsNullOrWhiteSpace(status);
+}
+<partial name="_MemberStyles" />
+<section class="fz-members pb-4">
+    <div class="fz-hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="fz-kicker">FitZone / Management</div>
+            <h1>Members</h1>
+            <p>Register gym members, keep their details up to date and assign membership plans.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-light fw-semibold px-3 py-2">+ Register Member</a>
+    </div>
+    @if (TempData["Success"] is string message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Members displayed</span><strong>@members.Count</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Active members displayed</span><strong>@members.Count(m => m.MembershipStatus == "Active")</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Without a plan</span><strong>@members.Count(m => m.MembershipPlanId == null)</strong></div></div>
+    </div>
+    <div class="fz-card">
+        <div class="p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div><h2 class="h5 mb-1">Member directory</h2><p class="small text-muted mb-0">View, update or remove gym members.</p></div>
+            <form asp-action="Index" method="get" class="d-flex flex-wrap gap-2">
+                <label for="search" class="visually-hidden">Search members</label>
+                <input id="search" name="search" value="@search" class="form-control" style="max-width: 230px" placeholder="Name, email or phone" />
+                <label for="status" class="visually-hidden">Filter by status</label>
+                <select id="status" name="status" asp-items="@(new SelectList(MemberRules.Statuses, status))" class="form-select" style="max-width: 160px">
+                    <option value="">All statuses</option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th scope="col">Member</th><th scope="col">Phone</th><th scope="col">Plan</th><th scope="col">Status</th><th scope="col">Joined</th><th scope="col">Actions</th></tr></thead>
+                <tbody>
+                @foreach (var member in members)
+                {
+                    <tr>
+                        <td><div class="fw-semibold">@member.FullName</div><div class="fz-contact">@member.Email</div></td>
+                        <td class="text-nowrap">@member.PhoneNumber</td>
+                        <td>@if (member.MembershipPlan is null) { <span class="text-muted">—</span> } else { <span class="fz-plan">@member.MembershipPlan.PlanName</span> }</td>
+                        <td><partial name="_StatusBadge" model="member.MembershipStatus" /></td>
+                        <td class="text-nowrap">@member.JoinDate.ToString("dd MMM yyyy")</td>
+                        <td><div class="d-flex flex-wrap gap-1">
+                            <a asp-action="Details" asp-route-id="@member.MemberId" class="btn btn-sm btn-outline-secondary">Details</a>
+                            <a asp-action="Edit" asp-route-id="@member.MemberId" class="btn btn-sm btn-outline-success">Edit</a>
+                            <a asp-action="Delete" asp-route-id="@member.MemberId" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </div></td>
+                    </tr>
+                }
+                @if (members.Count == 0)
+                {
+                    <tr><td colspan="6" class="text-center py-5"><h3 class="h5">No members found</h3><p class="text-muted mb-3">@(filtered ? "Try a different name, email, phone or status." : "Register your first gym member to get started.")</p>
+                        @if (!filtered) { <a asp-action="Create" class="btn btn-success">Register a member</a> }
+                        else { <a asp-action="Index" class="btn btn-outline-secondary">Clear search</a> }
+                    </td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

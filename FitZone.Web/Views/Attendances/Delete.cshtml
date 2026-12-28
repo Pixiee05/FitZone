@@ -1,0 +1,22 @@
+﻿@model Attendance
+@{
+    ViewData["Title"] = "Delete Attendance";
+}
+<link rel="stylesheet" href="~/css/membership-plans.css" asp-append-version="true" />
+<section class="fz-plans pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Attendance</a> / Delete</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Delete Attendance Record</h1><p>Review the record before removing it.</p></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="alert alert-warning">Are you sure you want to delete this attendance record? This action cannot be undone.</div>
+    <div class="fz-card mb-3" style="max-width: 700px">
+        <div class="card-body p-4">
+            <h2 class="h4">@(Model.Member?.FullName ?? "—")</h2>
+            <p class="mb-1">Check-in: @Model.CheckInTime.ToString("dd MMM yyyy, hh:mm tt")</p>
+            <p class="mb-0">Check-out: @(Model.CheckOutTime?.ToString("dd MMM yyyy, hh:mm tt") ?? "Still in gym")</p>
+        </div>
+    </div>
+    <form asp-action="Delete" asp-route-id="@Model.AttendanceId" method="post">
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</section>

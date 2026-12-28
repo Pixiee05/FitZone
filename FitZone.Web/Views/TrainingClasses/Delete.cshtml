@@ -1,0 +1,28 @@
+@model TrainingClass
+@{
+    ViewData["Title"] = "Delete Training Class";
+    var bookingCount = Model.ClassBookings?.Count ?? 0;
+}
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Training Classes</a> / Delete</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Trainer &amp; Class</div><h1 class="h2">Delete Training Class</h1><p>Review the impact before removing a class.</p></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="alert alert-warning">Are you sure you want to delete this class? This action cannot be undone.</div>
+    <div class="fz-card mb-3" style="max-width: 700px"><div class="card-body p-4">
+        <h2 class="h4">@Model.ClassName</h2>
+        <p>@Model.ScheduleDateTime.ToString("ddd, dd MMM yyyy h:mm tt") · @(Model.Trainer?.FullName ?? "Unassigned") · @(Model.Location ?? "No location")</p>
+        @if (bookingCount > 0)
+        {
+            <p class="mb-0 text-danger fw-semibold">This class has @bookingCount booking(s). Deleting it will also delete those bookings.</p>
+        }
+        else
+        {
+            <p class="mb-0">This class has no bookings.</p>
+        }
+    </div></div>
+    <form asp-action="Delete" asp-route-id="@Model.TrainingClassId" method="post">
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</section>

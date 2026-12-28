@@ -1,0 +1,22 @@
+﻿@model Attendance
+@{
+    ViewData["Title"] = "Edit Attendance";
+}
+<link rel="stylesheet" href="~/css/membership-plans.css" asp-append-version="true" />
+<section class="fz-plans pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Attendance</a> / Edit</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Edit Attendance</h1><p>Correct check-in or check-out times.</p></div>
+    <div class="fz-card" style="max-width: 700px">
+        <div class="card-body p-4">
+            <form asp-action="Edit" asp-route-id="@Model.AttendanceId" method="post">
+                <input type="hidden" asp-for="AttendanceId" />
+                <partial name="_AttendanceFields" model="Model" />
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

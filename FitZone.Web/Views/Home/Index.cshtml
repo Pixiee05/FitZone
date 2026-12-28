@@ -1,0 +1,150 @@
+﻿@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    const int firstHour = 6;
+    const int lastHour = 23;
+    var chartHours = Enumerable.Range(firstHour, lastHour - firstHour + 1).ToList();
+    var maxCount = Math.Max(1, chartHours.Max(h => Model.CheckInsByHour[h]));
+    var totalLast30 = Model.CheckInsByHour.Sum();
+    var peakHour = Array.IndexOf(Model.CheckInsByHour, Model.CheckInsByHour.Max());
+    string HourLabel(int h) => DateTime.Today.AddHours(h).ToString("h tt");
+    int Taken(TrainingClass c) => c.ClassBookings?.Count(b => b.Status != "Cancelled") ?? 0;
+}
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<section class="fz-dash pb-4">
+    <div class="fz-hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="fz-kicker">FitZone / Dashboard</div>
+            <h1>Gym &amp; Sports Training Overview</h1>
+            <p>@DateTime.Now.ToString("dddd, dd MMMM yyyy") · Here is what is happening at the gym today.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-controller="Attendances" asp-action="Create" class="btn btn-light fw-semibold">+ New Check-in</a>
+            <a asp-controller="Members" asp-action="Create" class="btn btn-outline-light fw-semibold">+ Register Member</a>
+            <a asp-controller="ClassBookings" asp-action="Create" class="btn btn-outline-light fw-semibold">+ Book a Class</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Attendances" asp-action="Index" asp-route-status="in" class="fz-card fz-metric d-block">
+                <span>Currently in gym</span><strong>@Model.InGymNow</strong>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Attendances" asp-action="Index" class="fz-card fz-metric d-block">
+                <span>Check-ins today</span><strong>@Model.CheckInsToday</strong>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a asp-controller="Members" asp-action="Index" class="fz-card fz-metric d-block">
+                <span>Active members</span><strong>@Model.ActiveMembers <small>/ @Model.TotalMembers</small></strong>
+            </a>
+        </div>
+        <div class="col-6 col-lg-3">
+            <a asp-controller="TrainingClasses" asp-action="Index" asp-route-upcomingOnly="true" class="fz-card fz-metric d-block">
+                <span>Upcoming classes</span><strong>@Model.UpcomingClassCount</strong>
+            </a>
+        </div>
+    </div>
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><a asp-controller="MembershipPlans" asp-action="Index" class="fz-card fz-mini d-block"><span>Membership plans</span><strong>@Model.MembershipPlanCount</strong></a></div>
+        <div class="col-md-4"><a asp-controller="Trainers" asp-action="Index" class="fz-card fz-mini d-block"><span>Trainers</span><strong>@Model.TrainerCount</strong></a></div>
+        <div class="col-md-4"><a asp-controller="ClassBookings" asp-action="Index" asp-route-status="Booked" class="fz-card fz-mini d-block"><span>Active class bookings</span><strong>@Model.ActiveBookingCount</strong></a></div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="fz-card h-100">
+                <div class="p-3 p-md-4 d-flex justify-content-between align-items-center">
+                    <div><h2 class="h5 mb-1">Upcoming classes</h2><p class="small text-muted mb-0">The next 5 scheduled sessions.</p></div>
+                    <a asp-controller="TrainingClasses" asp-action="Index" asp-route-upcomingOnly="true" class="btn btn-sm btn-outline-success">View all</a>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead><tr><th scope="col">Class</th><th scope="col">When</th><th scope="col">Trainer</th><th scope="col">Slots</th></tr></thead>
+                        <tbody>
+                            @foreach (var c in Model.UpcomingClasses)
+                            {
+                                var taken = Taken(c);
+                                var isFull = taken >= c.Capacity;
+                                <tr>
+                                    <td class="fw-semibold"><a asp-controller="TrainingClasses" asp-action="Details" asp-route-id="@c.TrainingClassId">@c.ClassName</a></td>
+                                    <td class="text-nowrap">@c.ScheduleDateTime.ToString("ddd, dd MMM")<br /><small class="text-muted">@c.ScheduleDateTime.ToString("h:mm tt")</small></td>
+                                    <td>@(c.Trainer?.FullName ?? "Unassigned")</td>
+                                    <td><span class="fz-pill @(isFull ? "is-full" : "")">@(isFull ? "FULL" : $"{taken} / {c.Capacity}")</span></td>
+                                </tr>
+                            }
+                            @if (Model.UpcomingClasses.Count == 0)
+                            {
+                                <tr><td colspan="4" class="text-center text-muted py-4">No upcoming classes. <a asp-controller="TrainingClasses" asp-action="Create">Schedule one</a>.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="fz-card h-100">
+                <div class="p-3 p-md-4 d-flex justify-content-between align-items-center">
+                    <div><h2 class="h5 mb-1">Recent check-ins</h2><p class="small text-muted mb-0">Latest 5 arrivals.</p></div>
+                    <a asp-controller="Attendances" asp-action="Index" class="btn btn-sm btn-outline-success">View all</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var a in Model.RecentCheckIns)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-4">
+                            <div>
+                                <div class="fw-semibold">@(a.Member?.FullName ?? "—")</div>
+                                <small class="text-muted">@a.CheckInTime.ToString("dd MMM, h:mm tt")</small>
+                            </div>
+                            @if (a.CheckOutTime is null)
+                            {
+                                <span class="badge bg-success">In gym</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Checked out</span>
+                            }
+                        </li>
+                    }
+                    @if (Model.RecentCheckIns.Count == 0)
+                    {
+                        <li class="list-group-item text-center text-muted py-4">No check-ins yet.</li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="fz-card mt-4">
+        <div class="p-3 p-md-4">
+            <h2 class="h5 mb-1">Peak hours</h2>
+            <p class="small text-muted mb-3">
+                Check-ins by hour over the last 30 days.
+                @if (totalLast30 > 0)
+                {
+                    <span>Busiest time: <strong>@HourLabel(peakHour) – @HourLabel((peakHour + 1) % 24)</strong>.</span>
+                }
+            </p>
+            @if (totalLast30 == 0)
+            {
+                <p class="text-muted mb-0">No check-ins in the last 30 days yet. The chart will fill in as members check in.</p>
+            }
+            else
+            {
+                <div class="fz-chart">
+                    @foreach (var h in chartHours)
+                    {
+                        var count = Model.CheckInsByHour[h];
+                        var height = count == 0 ? 0 : Math.Max(4, count * 100 / maxCount);
+                        <div class="fz-bar-col" title="@HourLabel(h): @count check-in(s)">
+                            <div class="fz-bar-track"><div class="fz-bar @(h == peakHour ? "is-peak" : "")" style="height: @height%"></div></div>
+                            <small>@(h % 3 == 0 ? HourLabel(h) : "\u00a0")</small>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</section>

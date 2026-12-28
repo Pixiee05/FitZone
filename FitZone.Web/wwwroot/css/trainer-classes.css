@@ -1,0 +1,102 @@
+.fz-tc > .nav-pills:has(+ .fz-hero) {
+    flex-wrap: nowrap;
+}
+
+.fz-tc .nav-pills .nav-link {
+    padding: .42rem .75rem;
+    border-radius: .375rem;
+    font-size: var(--fz-text-small);
+    font-weight: 600;
+}
+
+.fz-tc .nav-pills .nav-link.text-success {
+    color: var(--fz-muted) !important;
+}
+
+.fz-tc .nav-pills .nav-link:hover {
+    background: var(--fz-neutral-surface);
+}
+
+.fz-tc .nav-pills .nav-link.active {
+    background: var(--fz-surface-raised) !important;
+    color: var(--fz-link);
+}
+
+@media (min-width: 768px) {
+    .fz-tc > .nav-pills + .fz-hero {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) minmax(18rem, max-content);
+    }
+
+    .fz-tc > .nav-pills + .fz-hero > .btn {
+        align-self: end;
+        justify-self: end;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .fz-tc .nav-pills .nav-link {
+        padding-inline: .5rem;
+    }
+
+    .fz-tc > .nav-pills + .fz-hero {
+        padding-block-start: calc(var(--fz-banner-padding) + 2.75rem);
+    }
+}
+
+.fz-tc .fz-pill,
+.fz-tc .fz-status-Attended {
+    background: var(--fz-success-surface);
+    color: var(--fz-green);
+}
+
+.fz-tc .fz-pill.is-full {
+    background: var(--fz-danger-surface);
+    color: var(--fz-danger);
+}
+
+.fz-tc .fz-pill.is-low {
+    background: var(--fz-warning-surface);
+    color: var(--fz-warning);
+}
+
+.fz-tc :is(.fz-pill.is-muted, .fz-status-Cancelled) {
+    background: var(--fz-neutral-surface);
+    color: var(--fz-muted);
+}
+
+.fz-tc .fz-status-Booked {
+    background: var(--fz-neutral-surface);
+    color: var(--fz-link);
+}
+
+.fz-tc .fz-status-Cancelled {
+    text-decoration: line-through;
+}
+
+.fz-tc .fz-progress {
+    min-width: 5.625rem;
+    height: .5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--fz-neutral-surface);
+}
+
+.fz-tc .fz-progress > div {
+    height: 100%;
+    background: var(--fz-green);
+}
+
+.fz-tc .fz-progress.is-full > div {
+    background: var(--fz-danger);
+}
+
+.fz-tc .fz-dl dt {
+    color: var(--fz-muted);
+    font-size: var(--fz-text-small);
+    font-weight: 600;
+}
+
+.fz-tc .fz-dl dd {
+    margin-bottom: .9rem;
+}

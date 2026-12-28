@@ -1,0 +1,30 @@
+@model Member
+@{ ViewData["Title"] = "Member Details"; }
+<partial name="_MemberStyles" />
+<section class="fz-members pb-4">
+<div class="fz-breadcrumb"><a asp-action="Index">Members</a> / Details</div>
+<div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Member Details</h1><p>Review the member's profile, plan and activity.</p></div>
+<div class="fz-card mb-3" style="max-width: 760px"><div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h4 text-success mb-0">@Model.FullName</h2>
+        <partial name="_StatusBadge" model="Model.MembershipStatus" />
+    </div>
+    <dl class="row mb-0">
+        <dt class="col-sm-5">Email</dt><dd class="col-sm-7">@Model.Email</dd>
+        <dt class="col-sm-5">Phone number</dt><dd class="col-sm-7">@Model.PhoneNumber</dd>
+        <dt class="col-sm-5">Gender</dt><dd class="col-sm-7">@(Model.Gender ?? "—")</dd>
+        <dt class="col-sm-5">Date of birth</dt><dd class="col-sm-7">@(Model.DateOfBirth?.ToString("dd MMM yyyy") ?? "—")</dd>
+        <dt class="col-sm-5">Join date</dt><dd class="col-sm-7">@Model.JoinDate.ToString("dd MMM yyyy")</dd>
+        <dt class="col-sm-5">Membership plan</dt>
+        <dd class="col-sm-7">
+            @if (Model.MembershipPlan is null) { <span>No plan assigned</span> }
+            else { <a asp-controller="MembershipPlans" asp-action="Details" asp-route-id="@Model.MembershipPlanId">@Model.MembershipPlan.PlanName</a> <span class="text-muted">(RM @Model.MembershipPlan.Price.ToString("N2"), @Model.MembershipPlan.DurationMonths month(s))</span> }
+        </dd>
+        <dt class="col-sm-5">Check-ins recorded</dt><dd class="col-sm-7">@(Model.Attendances?.Count ?? 0)</dd>
+        <dt class="col-sm-5">Class bookings</dt><dd class="col-sm-7">@(Model.ClassBookings?.Count ?? 0)</dd>
+    </dl>
+</div></div>
+<a asp-action="Edit" asp-route-id="@Model.MemberId" class="btn btn-success">Edit Member</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to Members</a>
+
+</section>

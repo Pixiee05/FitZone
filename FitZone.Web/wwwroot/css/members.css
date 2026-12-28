@@ -1,0 +1,25 @@
+.fz-members .fz-contact {
+    color: var(--fz-muted);
+    font-size: var(--fz-text-small);
+    overflow-wrap: anywhere;
+}
+
+.fz-members .fz-status-active {
+    background: var(--fz-success-surface);
+    color: var(--fz-green);
+}
+
+.fz-members .fz-status-inactive {
+    background: var(--fz-neutral-surface);
+    color: var(--fz-muted);
+}
+
+.fz-members .fz-status-suspended {
+    background: var(--fz-danger-surface);
+    color: var(--fz-danger);
+}
+
+.fz-members .fz-plan {
+    color: var(--fz-text);
+    font-weight: 600;
+}

@@ -1,0 +1,18 @@
+@model Trainer
+@{ ViewData["Title"] = "Delete Trainer"; }
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Trainers</a> / Delete</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Trainer &amp; Class</div><h1 class="h2">Delete Trainer</h1><p>Review the impact before removing a trainer.</p></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <div class="alert alert-warning">Are you sure you want to delete this trainer? This action cannot be undone.</div>
+    <div class="fz-card mb-3" style="max-width: 700px"><div class="card-body p-4">
+        <h2 class="h4">@Model.FullName</h2>
+        <p>@Model.Specialization · @Model.Email · @Model.PhoneNumber</p>
+        <p class="mb-0">Assigned classes: @(Model.TrainingClasses?.Count ?? 0). Deleting this trainer does not delete the classes; they will show as "Unassigned".</p>
+    </div></div>
+    <form asp-action="Delete" asp-route-id="@Model.TrainerId" method="post">
+        <button type="submit" class="btn btn-danger">Confirm Delete</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+</section>

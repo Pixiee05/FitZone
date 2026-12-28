@@ -1,0 +1,7 @@
+@* Member 5 sub-menu: quick links between Trainers, Classes and Bookings *@
+@{ var current = ViewContext.RouteData.Values["controller"]?.ToString(); }
+<ul class="nav nav-pills mb-3 gap-1">
+    <li class="nav-item"><a class="nav-link @(current == "Trainers" ? "active bg-success" : "text-success")" asp-controller="Trainers" asp-action="Index">Trainers</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "TrainingClasses" ? "active bg-success" : "text-success")" asp-controller="TrainingClasses" asp-action="Index">Classes</a></li>
+    <li class="nav-item"><a class="nav-link @(current == "ClassBookings" ? "active bg-success" : "text-success")" asp-controller="ClassBookings" asp-action="Index">Class Bookings</a></li>
+</ul>

@@ -1,0 +1,32 @@
+@model Trainer
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="FullName" class="form-label"></label>
+    <input asp-for="FullName" class="form-control" placeholder="e.g. Ahmad Faiz" maxlength="100" />
+    <span asp-validation-for="FullName" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" type="email" class="form-control" placeholder="trainer@fitzone.my" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="PhoneNumber" class="form-label"></label>
+        <input asp-for="PhoneNumber" type="tel" class="form-control" placeholder="012-3456789" />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Specialization" class="form-label"></label>
+    <input asp-for="Specialization" class="form-control" list="specializations" maxlength="100" placeholder="e.g. Strength & Conditioning" />
+    <datalist id="specializations">
+        <option value="Strength & Conditioning"></option>
+        <option value="Futsal Conditioning"></option>
+        <option value="Yoga & Mobility"></option>
+        <option value="HIIT / Cardio"></option>
+        <option value="Badminton Fitness"></option>
+        <option value="Boxing"></option>
+    </datalist>
+    <span asp-validation-for="Specialization" class="text-danger"></span>
+</div>

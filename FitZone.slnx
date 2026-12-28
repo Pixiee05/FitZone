@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="FitZone.Mobile/FitZone.Mobile.csproj" Id="cc4011ca-61d8-4e2a-9d05-f6bd4cccc3b6">
+    <Deploy Solution="Debug|*" />
+  </Project>
+  <Project Path="FitZone.Web/FitZone.Web.csproj" />
+</Solution>

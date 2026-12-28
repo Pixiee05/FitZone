@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="FitZone.Mobile.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:FitZone.Mobile.Views"
+    Title="FitZone"
+    FlyoutBehavior="Flyout"
+    FlyoutBackgroundColor="{StaticResource FzNight}"
+    Shell.BackgroundColor="{StaticResource FzNight}"
+    Shell.ForegroundColor="{StaticResource FzWhite}"
+    Shell.TitleColor="{StaticResource FzWhite}">
+
+    <!-- Top of the ☰ menu (same look as the website header) -->
+    <Shell.FlyoutHeader>
+        <Grid Background="{StaticResource FzHeroBrush}" Padding="20,36,20,20">
+            <VerticalStackLayout Spacing="4">
+                <HorizontalStackLayout Spacing="10">
+                    <BoxView WidthRequest="5" HeightRequest="26" Color="{StaticResource FzCrimson}" VerticalOptions="Center" />
+                    <Label Text="FitZone" FontSize="30" FontAttributes="Bold" TextColor="{StaticResource FzWhite}" />
+                </HorizontalStackLayout>
+                <Label Text="Gym &amp; Sports Training" TextColor="{StaticResource FzLabel}" />
+            </VerticalStackLayout>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Menu items: one per module -->
+    <ShellContent Title="🏠  Home" Route="home" ContentTemplate="{DataTemplate views:HomePage}" />
+    <ShellContent Title="👤  Members" Route="members" ContentTemplate="{DataTemplate views:MembersPage}" />
+    <ShellContent Title="✅  Check-in" Route="checkin" ContentTemplate="{DataTemplate views:CheckInPage}" />
+    <ShellContent Title="📅  Class Schedule" Route="classes" ContentTemplate="{DataTemplate views:ClassesPage}" />
+    <ShellContent Title="🎟️  Class Bookings" Route="bookings" ContentTemplate="{DataTemplate views:BookingsPage}" />
+    <ShellContent Title="💳  Membership Plans" Route="plans" ContentTemplate="{DataTemplate views:PlansPage}" />
+
+</Shell>

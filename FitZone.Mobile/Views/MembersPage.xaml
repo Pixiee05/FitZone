@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FitZone.Mobile.Models"
+             x:Class="FitZone.Mobile.Views.MembersPage"
+             Title="Members">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,12,16,0" RowSpacing="10">
+
+        <SearchBar Grid.Row="0" x:Name="Search" Placeholder="Search name, email or phone"
+                   SearchButtonPressed="OnSearchPressed" TextChanged="OnSearchTextChanged" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Picker x:Name="StatusFilter" Title="Status" SelectedIndexChanged="OnFilterChanged" />
+            <Button Grid.Column="1" Text="+ Add" Clicked="OnAddClicked" />
+        </Grid>
+
+        <Label Grid.Row="2" x:Name="CountLabel" FontSize="13" TextColor="{StaticResource Gray500}" />
+        <Label Grid.Row="2" x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" />
+
+        <RefreshView Grid.Row="3" x:Name="Refresh" Refreshing="OnRefreshing">
+            <CollectionView x:Name="MemberList" SelectionMode="Single" SelectionChanged="OnMemberSelected"
+                            EmptyView="No members found. Tap + Add to register one.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Member">
+                        <Border Margin="0,0,0,10" Padding="14" Stroke="{StaticResource FzLine}"
+                                BackgroundColor="{StaticResource FzSurface}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                                <Label Text="{Binding FullName}" FontAttributes="Bold" FontSize="16" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding StatusColor}" StrokeThickness="0"
+                                        Padding="10,3" VerticalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <Label Text="{Binding MembershipStatus}" TextColor="{Binding StatusTextColor}" FontSize="12" />
+                                </Border>
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding ContactText}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" />
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding PlanText}" FontSize="13"
+                                       TextColor="{StaticResource FzText}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

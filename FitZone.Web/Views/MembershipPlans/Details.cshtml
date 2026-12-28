@@ -1,0 +1,19 @@
+@model MembershipPlan
+@{ ViewData["Title"] = "Plan Details"; }
+<partial name="_PlanStyles" />
+<section class="fz-plans pb-4">
+<div class="fz-breadcrumb"><a asp-action="Index">Membership Plans</a> / Details</div>
+<div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Plan Details</h1><p>Review the package and its assigned members.</p></div>
+<div class="fz-card mb-3" style="max-width: 700px"><div class="card-body p-4">
+    <h2 class="h4 text-success">@Model.PlanName</h2>
+    <dl class="row mb-0">
+        <dt class="col-sm-5">Duration</dt><dd class="col-sm-7">@Model.DurationMonths month(s)</dd>
+        <dt class="col-sm-5">Price</dt><dd class="col-sm-7">RM @Model.Price.ToString("N2")</dd>
+        <dt class="col-sm-5">Description</dt><dd class="col-sm-7">@(Model.Description ?? "—")</dd>
+        <dt class="col-sm-5">Assigned members</dt><dd class="col-sm-7">@(Model.Members?.Count ?? 0)</dd>
+    </dl>
+</div></div>
+<a asp-action="Edit" asp-route-id="@Model.MembershipPlanId" class="btn btn-success">Edit Plan</a>
+<a asp-action="Index" class="btn btn-outline-secondary">Back to Plans</a>
+
+</section>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FitZone.Mobile.Models"
+             x:Class="FitZone.Mobile.Views.PlansPage"
+             Title="Membership Plans">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16,12,16,0" RowSpacing="10">
+
+        <Label Grid.Row="0" Text="Plans available at FitZone. Plans are created and edited on the website."
+               FontSize="13" TextColor="{StaticResource Gray500}" />
+        <Label Grid.Row="1" x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" />
+
+        <RefreshView Grid.Row="2" x:Name="Refresh" Refreshing="OnRefreshing">
+            <CollectionView x:Name="PlanList" SelectionMode="None" EmptyView="No membership plans yet.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:MembershipPlan">
+                        <Border Margin="0,0,0,10" Padding="16" Stroke="{StaticResource FzLine}"
+                                BackgroundColor="{StaticResource FzSurface}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                                <Label Text="{Binding PlanName}" FontAttributes="Bold" FontSize="17" />
+                                <Label Grid.Column="1" Text="{Binding PriceText}" FontAttributes="Bold" FontSize="17"
+                                       TextColor="{StaticResource FzText}" />
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding DurationText}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

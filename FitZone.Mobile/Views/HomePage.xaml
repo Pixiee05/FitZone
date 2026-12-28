@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitZone.Mobile.Views.HomePage"
+             Title="Home">
+
+    <RefreshView x:Name="Refresh" Refreshing="OnRefreshing">
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="16">
+
+                <!-- Banner -->
+                <Border Background="{StaticResource FzHeroBrush}" Stroke="{StaticResource FzLine}" StrokeThickness="1" Padding="22">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="FITZONE / MOBILE" TextColor="{StaticResource FzAccent}" FontSize="12" FontAttributes="Bold" CharacterSpacing="2" />
+                        <Label Text="Gym &amp; Sports Training" TextColor="{StaticResource FzWhite}" FontSize="26" FontAttributes="Bold" />
+                        <Label x:Name="DateLabel" TextColor="{StaticResource FzLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" FontSize="14" />
+                <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" Color="{StaticResource Primary}" />
+
+                <!-- Numbers -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <Border Grid.Row="0" Grid.Column="0" Padding="16" Stroke="{StaticResource FzLine}" BackgroundColor="{StaticResource FzSurface}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="In gym now" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label x:Name="InGymLabel" Text="–" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource FzText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="0" Grid.Column="1" Padding="16" Stroke="{StaticResource FzLine}" BackgroundColor="{StaticResource FzSurface}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="Active members" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label x:Name="MembersLabel" Text="–" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource FzText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="0" Padding="16" Stroke="{StaticResource FzLine}" BackgroundColor="{StaticResource FzSurface}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="Upcoming classes" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label x:Name="ClassesLabel" Text="–" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource FzText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" Padding="16" Stroke="{StaticResource FzLine}" BackgroundColor="{StaticResource FzSurface}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                        <VerticalStackLayout>
+                            <Label Text="Active bookings" FontSize="13" TextColor="{StaticResource Gray500}" />
+                            <Label x:Name="BookingsLabel" Text="–" FontSize="28" FontAttributes="Bold" TextColor="{StaticResource FzText}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Quick actions -->
+                <Label Text="Quick actions" FontAttributes="Bold" FontSize="18" Margin="0,6,0,0" />
+                <Button Text="+ New check-in" Clicked="OnNewCheckInClicked" />
+                <Button Text="+ Register member" Clicked="OnNewMemberClicked" />
+                <Button Text="+ Book a class" Clicked="OnNewBookingClicked" />
+
+                <Label x:Name="ServerLabel" FontSize="12" TextColor="{StaticResource Gray500}" HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

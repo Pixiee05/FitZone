@@ -1,0 +1,36 @@
+@model Member
+@{
+    ViewData["Title"] = "Delete Member";
+    var attendanceCount = Model.Attendances?.Count ?? 0;
+    var bookingCount = Model.ClassBookings?.Count ?? 0;
+}
+<partial name="_MemberStyles" />
+<section class="fz-members pb-4">
+<div class="fz-breadcrumb"><a asp-action="Index">Members</a> / Delete</div>
+<div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Delete Member</h1><p>Review the impact before removing a member.</p></div>
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="alert alert-warning">Are you sure you want to delete this member? This action cannot be undone.</div>
+<div class="fz-card mb-3" style="max-width: 760px"><div class="card-body p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+        <h2 class="h4 mb-0">@Model.FullName</h2>
+        <partial name="_StatusBadge" model="Model.MembershipStatus" />
+    </div>
+    <p>@Model.Email · @Model.PhoneNumber · @(Model.MembershipPlan?.PlanName ?? "No plan")</p>
+    <p class="mb-0">
+        Check-ins recorded: @attendanceCount. Class bookings: @bookingCount.
+        @if (attendanceCount + bookingCount > 0)
+        {
+            <strong>Deleting this member also deletes these check-in and booking records.</strong>
+        }
+        else
+        {
+            <span>This member has no check-in or booking records.</span>
+        }
+    </p>
+</div></div>
+<form asp-action="Delete" asp-route-id="@Model.MemberId" method="post">
+    <button type="submit" class="btn btn-danger">Confirm Delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>
+
+</section>

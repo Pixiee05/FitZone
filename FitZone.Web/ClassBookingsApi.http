@@ -1,0 +1,62 @@
+# Class Booking API test requests (for the mobile app).
+# In Visual Studio: run FitZone.Web, open this file, click "Send request" above each request.
+# Before testing, create at least one member and one upcoming class on the website.
+@FitZone_HostAddress = http://localhost:5201
+
+### Class schedule (upcoming only)
+GET {{FitZone_HostAddress}}/api/trainingclasses?upcomingOnly=true
+Accept: application/json
+
+### One class
+GET {{FitZone_HostAddress}}/api/trainingclasses/1
+Accept: application/json
+
+### Dropdown values for the mobile booking form (members, upcoming classes with slots left, statuses)
+GET {{FitZone_HostAddress}}/api/classbookings/options
+Accept: application/json
+
+### List all bookings
+GET {{FitZone_HostAddress}}/api/classbookings
+Accept: application/json
+
+### Bookings for one member, only active ones
+GET {{FitZone_HostAddress}}/api/classbookings?memberId=1&status=Booked
+Accept: application/json
+
+### Get one booking
+GET {{FitZone_HostAddress}}/api/classbookings/1
+Accept: application/json
+
+### Book a class
+POST {{FitZone_HostAddress}}/api/classbookings
+Content-Type: application/json
+
+{
+  "memberId": 1,
+  "trainingClassId": 1
+}
+
+### Book with errors (expect 400 with a message per field)
+POST {{FitZone_HostAddress}}/api/classbookings
+Content-Type: application/json
+
+{
+  "memberId": 0,
+  "trainingClassId": 999
+}
+
+### Mark a booking as attended
+PUT {{FitZone_HostAddress}}/api/classbookings/1
+Content-Type: application/json
+
+{
+  "memberId": 1,
+  "trainingClassId": 1,
+  "status": "Attended"
+}
+
+### Cancel a booking (frees the slot)
+POST {{FitZone_HostAddress}}/api/classbookings/1/cancel
+
+### Delete a booking
+DELETE {{FitZone_HostAddress}}/api/classbookings/1

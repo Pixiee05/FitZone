@@ -1,0 +1,27 @@
+﻿@model Attendance
+@{
+    var members = ViewData["MemberList"] as SelectList;
+}
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+@if (members == null || !members.Any())
+{
+    <div class="alert alert-warning">No members found. Please add a member in Member Management first.</div>
+}
+<div class="mb-3">
+    <label asp-for="MemberId" class="form-label"></label>
+    <select asp-for="MemberId" asp-items="members" class="form-select">
+        <option value="">-- Select member --</option>
+    </select>
+    <span asp-validation-for="MemberId" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="CheckInTime" class="form-label"></label>
+    <input asp-for="CheckInTime" class="form-control" />
+    <span asp-validation-for="CheckInTime" class="text-danger"></span>
+</div>
+<div class="mb-4">
+    <label asp-for="CheckOutTime" class="form-label"></label>
+    <input asp-for="CheckOutTime" class="form-control" />
+    <div class="form-text">Leave empty if the member is still in the gym.</div>
+    <span asp-validation-for="CheckOutTime" class="text-danger"></span>
+</div>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FitZone.Mobile.Models"
+             x:Class="FitZone.Mobile.Views.BookingsPage"
+             Title="Class Bookings">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,12,16,0" RowSpacing="10">
+
+        <SearchBar Grid.Row="0" x:Name="Search" Placeholder="Search member or class"
+                   SearchButtonPressed="OnSearchPressed" TextChanged="OnSearchTextChanged" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Picker x:Name="StatusFilter" Title="Status" SelectedIndexChanged="OnFilterChanged" />
+            <Button Grid.Column="1" Text="+ Book" Clicked="OnAddClicked" />
+        </Grid>
+
+        <Label Grid.Row="2" x:Name="CountLabel" FontSize="13" TextColor="{StaticResource Gray500}" />
+        <Label Grid.Row="2" x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" />
+
+        <RefreshView Grid.Row="3" x:Name="Refresh" Refreshing="OnRefreshing">
+            <CollectionView x:Name="BookingList" SelectionMode="Single" SelectionChanged="OnBookingSelected"
+                            EmptyView="No bookings found. Tap + Book to book a class.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:ClassBooking">
+                        <Border Margin="0,0,0,10" Padding="14" Stroke="{StaticResource FzLine}"
+                                BackgroundColor="{StaticResource FzSurface}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                                <Label Text="{Binding MemberText}" FontAttributes="Bold" FontSize="16" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding StatusColor}" StrokeThickness="0"
+                                        Padding="10,3" VerticalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <Label Text="{Binding Status}" TextColor="{Binding StatusTextColor}" FontSize="12" />
+                                </Border>
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding ClassText}" FontSize="13" />
+                                <Label Grid.Row="2" Grid.ColumnSpan="2" Text="{Binding DetailText}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

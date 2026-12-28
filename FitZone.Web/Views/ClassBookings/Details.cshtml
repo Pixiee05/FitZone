@@ -1,0 +1,22 @@
+@model ClassBooking
+@{ ViewData["Title"] = "Booking Details"; }
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Class Bookings</a> / Details</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Trainer &amp; Class</div><h1 class="h2">Booking #@Model.ClassBookingId</h1><p>@(Model.Member?.FullName ?? "—") · @(Model.TrainingClass?.ClassName ?? "—")</p></div>
+    <div class="fz-card" style="max-width: 700px"><div class="card-body p-4">
+        <dl class="fz-dl mb-0">
+            <dt>Member</dt><dd>@(Model.Member?.FullName ?? "—") <span class="text-muted">@Model.Member?.Email</span></dd>
+            <dt>Class</dt><dd>@if (Model.TrainingClass is not null) { <a asp-controller="TrainingClasses" asp-action="Details" asp-route-id="@Model.TrainingClassId">@Model.TrainingClass.ClassName</a> } else { <text>—</text> }</dd>
+            <dt>Class time</dt><dd>@(Model.TrainingClass?.ScheduleDateTime.ToString("dddd, dd MMM yyyy · h:mm tt") ?? "—")</dd>
+            <dt>Trainer</dt><dd>@(Model.TrainingClass?.Trainer?.FullName ?? "Unassigned")</dd>
+            <dt>Location</dt><dd>@(Model.TrainingClass?.Location ?? "—")</dd>
+            <dt>Booked on</dt><dd>@Model.BookingDate.ToString("dd MMM yyyy, h:mm tt")</dd>
+            <dt>Status</dt><dd><span class="fz-pill fz-status-@Model.Status">@Model.Status</span></dd>
+        </dl>
+    </div></div>
+    <div class="mt-3">
+        <a asp-action="Edit" asp-route-id="@Model.ClassBookingId" class="btn btn-success">Edit</a>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+</section>

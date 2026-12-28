@@ -1,0 +1,18 @@
+@model TrainingClass
+@{ ViewData["Title"] = "Edit Training Class"; }
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Training Classes</a> / Edit</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Trainer &amp; Class</div><h1 class="h2">Edit Training Class</h1><p>Update the schedule, trainer or capacity.</p></div>
+    <div class="fz-card" style="max-width: 760px">
+        <div class="card-body p-4">
+            <form asp-action="Edit" method="post">
+                <input type="hidden" asp-for="TrainingClassId" />
+                <partial name="_ClassFields" model="Model" />
+                <button type="submit" class="btn btn-success">Save Changes</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

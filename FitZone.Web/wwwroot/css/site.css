@@ -1,0 +1,666 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=DM+Sans:wght@400..700&display=swap");
+
+:root {
+    color-scheme: dark;
+    --fz-night: #0b0f19;
+    --fz-page: #142136;
+    --fz-surface: #172233;
+    --fz-surface-raised: #233247;
+    --fz-field: #111b2b;
+    --fz-crimson: #c9143d;
+    --fz-crimson-hover: #a81034;
+    --fz-accent: #f32755;
+    --fz-white: #fff;
+    --fz-text: #f5f7fc;
+    --fz-label: #d4e3f4;
+    --fz-muted: #b2c2d8;
+    --fz-line: #33475e;
+    --fz-control-border: #7387a1;
+    --fz-link-rgb: 157, 202, 255;
+    --fz-link-hover-rgb: 206, 229, 255;
+    --fz-link: rgb(var(--fz-link-rgb));
+    --fz-link-hover: rgb(var(--fz-link-hover-rgb));
+    --fz-green: #bceac4;
+    --fz-danger-rgb: 255, 164, 183;
+    --fz-danger: rgb(var(--fz-danger-rgb));
+    --fz-warning: #fbd891;
+    --fz-success-surface: #17392f;
+    --fz-neutral-surface: #28374b;
+    --fz-danger-surface: #491f32;
+    --fz-warning-surface: #392d1d;
+    --fz-display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --fz-sans: "DM Sans", system-ui, sans-serif;
+    --fz-text-small: .9375rem;
+    --fz-text-caption: .8125rem;
+    --fz-content: 77rem;
+    --fz-gutter: clamp(1rem, 4vw, 3rem);
+    --fz-banner-padding: clamp(.875rem, 2vw, 1.375rem);
+    --fz-banner-title: clamp(2rem, 5.5vw, 3rem);
+    --fz-banner-gap: .85rem;
+    --fz-hero-gradient:
+        radial-gradient(ellipse at 96% 95%, #66152d 0%, transparent 52%),
+        linear-gradient(115deg, var(--fz-night) 30%, #161e30 75%, #2d172a);
+    --bs-body-bg: var(--fz-page);
+    --bs-body-color: var(--fz-text);
+    --bs-body-font-family: var(--fz-sans);
+    --bs-body-font-size: 1.03125rem;
+    --bs-secondary-color: var(--fz-muted);
+    --bs-secondary-bg: var(--fz-surface-raised);
+    --bs-tertiary-bg: var(--fz-surface);
+    --bs-border-color: var(--fz-line);
+    --bs-danger-rgb: var(--fz-danger-rgb);
+    --bs-link-color-rgb: var(--fz-link-rgb);
+    --bs-link-hover-color-rgb: var(--fz-link-hover-rgb);
+}
+
+html {
+    min-height: 100%;
+    font-size: 14px;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-image:
+        linear-gradient(146deg, transparent 29%, rgb(92 132 181 / 9%) 29% 31%, transparent 31% 46%, rgb(75 113 162 / 9%) 46% 53%, transparent 53%),
+        linear-gradient(150deg, #111c2c, var(--fz-page) 58%, #182840);
+}
+
+body > .container,
+body > header .container-fluid,
+body > .footer .container {
+    width: 100%;
+    max-width: calc(var(--fz-content) + 2 * var(--fz-gutter));
+    margin-inline: auto;
+    padding-inline: var(--fz-gutter);
+}
+
+body > .container {
+    flex: 1;
+    min-width: 0;
+}
+
+body > .container:has(main > :is(.fz-members, .fz-plans, .fz-tc)) {
+    max-width: none;
+    padding-inline: 0;
+}
+
+body > header .navbar {
+    margin-bottom: 0 !important;
+    padding-block: .55rem;
+    background: var(--fz-night) !important;
+    border-color: var(--fz-line) !important;
+    box-shadow: none;
+}
+
+body > header .navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    margin-right: 1.75rem;
+    color: var(--fz-white);
+    font-family: var(--fz-display);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: .02em;
+    word-break: normal;
+}
+
+body > header .navbar-brand::before {
+    width: .36rem;
+    height: 1.25rem;
+    background: var(--fz-crimson);
+    transform: skewX(-16deg);
+    content: "";
+}
+
+body > header .navbar-nav {
+    justify-content: flex-end;
+    gap: .25rem;
+}
+
+body > header .navbar-nav .nav-link {
+    width: fit-content;
+    margin-inline: .5rem;
+    padding: .65rem 0 .5rem;
+    border-bottom: 2px solid transparent;
+    color: var(--fz-label) !important;
+    font-size: var(--fz-text-small);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+body > header .navbar-nav .nav-link:hover,
+body:has(main > .fz-members) > header .navbar-nav a[href$="/Members"],
+body:has(.fz-tc .nav-pills a.active[href$="/Trainers"]) > header .navbar-nav a[href$="/Trainers"],
+body:has(.fz-tc .nav-pills a.active[href$="/TrainingClasses"]) > header .navbar-nav a[href$="/TrainingClasses"],
+body:has(.fz-tc .nav-pills a.active[href$="/ClassBookings"]) > header .navbar-nav a[href$="/ClassBookings"] {
+    border-bottom-color: var(--fz-accent);
+    color: var(--fz-white) !important;
+}
+
+body > header .navbar-toggler {
+    min-width: 44px;
+    min-height: 44px;
+    border-color: var(--fz-control-border);
+}
+
+body > header .navbar-toggler-icon {
+    filter: invert(1);
+}
+
+body > .footer.border-top {
+    position: static;
+    padding-block: .65rem;
+    background: var(--fz-night);
+    border-color: var(--fz-line) !important;
+    color: var(--fz-muted) !important;
+    font-size: var(--fz-text-small);
+    line-height: 1.5;
+    white-space: normal;
+}
+
+:is(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--fz-link);
+    outline-offset: 2px;
+}
+
+:is(header, .fz-hero) :is(a, button):focus-visible {
+    outline-color: var(--fz-white);
+}
+
+.btn:focus-visible,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    border-color: var(--fz-link);
+    box-shadow: 0 0 0 .2rem rgb(var(--fz-link-rgb) / 19%);
+}
+
+.form-check-input {
+    --bs-form-check-bg: var(--fz-field);
+    border-color: var(--fz-control-border);
+}
+
+.form-check-input:checked {
+    border-color: var(--fz-crimson);
+    background-color: var(--fz-crimson);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--fz-muted);
+    --bs-btn-border-color: var(--fz-control-border);
+    --bs-btn-hover-color: var(--fz-text);
+    --bs-btn-hover-bg: var(--fz-surface-raised);
+    --bs-btn-hover-border-color: var(--fz-muted);
+    --bs-btn-active-color: var(--fz-text);
+    --bs-btn-active-bg: var(--fz-neutral-surface);
+    --bs-btn-active-border-color: var(--fz-muted);
+    --bs-btn-disabled-color: var(--fz-muted);
+    --bs-btn-disabled-border-color: var(--fz-control-border);
+}
+
+.btn-outline-danger {
+    --bs-btn-color: var(--fz-danger);
+    --bs-btn-border-color: #b36c84;
+    --bs-btn-hover-color: var(--fz-danger);
+    --bs-btn-hover-bg: var(--fz-danger-surface);
+    --bs-btn-hover-border-color: var(--fz-danger);
+    --bs-btn-active-color: var(--fz-danger);
+    --bs-btn-active-bg: var(--fz-danger-surface);
+    --bs-btn-active-border-color: var(--fz-danger);
+    --bs-btn-disabled-color: var(--fz-danger);
+    --bs-btn-disabled-border-color: #b36c84;
+}
+
+.alert-success {
+    --bs-alert-color: var(--fz-green);
+    --bs-alert-bg: var(--fz-success-surface);
+    --bs-alert-border-color: #4c7767;
+    --bs-alert-link-color: var(--fz-green);
+}
+
+.alert-warning {
+    --bs-alert-color: var(--fz-warning);
+    --bs-alert-bg: var(--fz-warning-surface);
+    --bs-alert-border-color: #8a704b;
+    --bs-alert-link-color: var(--fz-warning);
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+    color: var(--bs-secondary-color);
+    text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+    text-align: start;
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc) {
+    --fz-section-gutter: max(var(--fz-gutter), calc((100% - var(--fz-section-width, var(--fz-content))) / 2));
+    padding-bottom: .25rem !important;
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc):has(> :is(.fz-breadcrumb, .nav-pills) + .fz-hero) {
+    position: relative;
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc) > :is(.fz-breadcrumb, .nav-pills):has(+ .fz-hero) {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--fz-banner-padding);
+    inset-inline-end: var(--fz-section-gutter);
+    margin: 0 !important;
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc) > :not(.fz-hero) {
+    margin-inline: var(--fz-section-gutter);
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc) > .row {
+    margin-inline: calc(var(--fz-section-gutter) - var(--bs-gutter-x) / 2);
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc):has(
+    > .fz-card > .card-body > form[method="post"],
+    > form[method="post"]
+) {
+    --fz-section-width: var(--fz-form-width, 50rem);
+}
+
+main > .fz-members:has(> .fz-card > .card-body > form[method="post"]),
+main > .fz-tc:has(> .fz-card input[name="Capacity"]) {
+    --fz-form-width: 56rem;
+}
+
+main > :is(.fz-members, .fz-plans, .fz-tc):has(
+    > .fz-card > .card-body > form[method="post"],
+    > form[method="post"]
+) > .fz-card {
+    /* The Razor views set the card width inline. */
+    max-width: none !important;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .text-success {
+    color: var(--fz-green) !important;
+}
+
+.fz-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: var(--fz-banner-gap);
+    padding-block: var(--fz-banner-padding);
+    border-bottom: 3px solid var(--fz-accent);
+    background: var(--fz-hero-gradient);
+    color: var(--fz-text);
+}
+
+.fz-hero::before {
+    position: absolute;
+    z-index: -1;
+    inset: -42% -12% -65% 47%;
+    border: clamp(1.5rem, 6vw, 5.25rem) solid rgb(255 255 255 / 5%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, transparent 57%, rgb(255 255 255 / 5%) 57% 57.25%, transparent 57.25%);
+    transform: rotate(-24deg);
+    content: "";
+}
+
+.fz-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 48%;
+    background:
+        linear-gradient(123deg, transparent 49.7%, rgb(255 95 124 / 40%) 49.8% 50%, transparent 50.1%),
+        linear-gradient(123deg, transparent 50%, rgb(201 20 61 / 20%) 50% 67%, transparent 67% 71%, rgb(255 255 255 / 5%) 71% 71.4%, transparent 71.4%);
+    content: "";
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) > .fz-hero {
+    padding-inline: var(--fz-section-gutter);
+}
+
+.fz-hero .fz-kicker {
+    display: inline-block;
+    padding: .25rem .65rem;
+    background: var(--fz-crimson);
+    color: var(--fz-white);
+    font-size: var(--fz-text-caption);
+    font-weight: 700;
+    letter-spacing: .12em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) h1,
+:is(.fz-members, .fz-plans, .fz-tc) h2 {
+    font-family: var(--fz-display);
+    font-weight: 700;
+    line-height: 1.08;
+}
+
+.fz-hero h1 {
+    margin-block: .45rem;
+    font-family: var(--fz-display);
+    font-size: var(--fz-banner-title);
+    font-weight: 700;
+    letter-spacing: .015em;
+    line-height: .98;
+    overflow-wrap: anywhere;
+    text-transform: uppercase;
+}
+
+.fz-hero p {
+    margin-bottom: 0;
+    color: var(--fz-label);
+    font-size: var(--fz-text-small);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) > .fz-breadcrumb + .fz-hero > .btn {
+    align-self: flex-end;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--fz-line);
+    border-radius: .625rem;
+    background: var(--fz-surface);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-card > :is(.p-md-4, .card-body.p-4) {
+    padding: clamp(.85rem, 2vw, 1.125rem) !important;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-card h2 {
+    font-size: 1.6rem;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) > .row:has(.fz-metric) {
+    --bs-gutter-x: .75rem;
+    --bs-gutter-y: .65rem;
+    margin-bottom: .85rem !important;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-metric {
+    height: 100%;
+    padding: .55rem .9rem;
+    border-top: 3px solid var(--fz-accent);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-metric span {
+    color: var(--fz-label);
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-metric strong {
+    display: block;
+    font-family: var(--fz-display);
+    font-size: 1.875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .table {
+    --bs-table-bg: var(--fz-surface);
+    --bs-table-color: var(--fz-text);
+    --bs-table-border-color: var(--fz-line);
+    --bs-table-hover-bg: var(--fz-surface-raised);
+    --bs-table-hover-color: var(--fz-text);
+    font-size: var(--fz-text-small);
+    line-height: 1.35;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .table :is(th, td) {
+    padding: .55rem .75rem;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .table th {
+    background: var(--fz-surface-raised);
+    color: var(--fz-label);
+    font-size: var(--fz-text-caption);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .table td > .d-flex.gap-1 {
+    flex-wrap: nowrap !important;
+    white-space: nowrap;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .btn {
+    border-radius: .25rem;
+    font-weight: 600;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) :is(.btn-success, .fz-hero .btn-light) {
+    --bs-btn-color: var(--fz-white);
+    --bs-btn-bg: var(--fz-crimson);
+    --bs-btn-border-color: var(--fz-crimson);
+    --bs-btn-hover-color: var(--fz-white);
+    --bs-btn-hover-bg: var(--fz-crimson-hover);
+    --bs-btn-hover-border-color: var(--fz-crimson-hover);
+    --bs-btn-active-color: var(--fz-white);
+    --bs-btn-active-bg: var(--fz-crimson-hover);
+    --bs-btn-active-border-color: var(--fz-crimson-hover);
+    --bs-btn-disabled-color: var(--fz-white);
+    --bs-btn-disabled-bg: var(--fz-crimson);
+    --bs-btn-disabled-border-color: var(--fz-crimson);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .btn-outline-success {
+    --bs-btn-color: var(--fz-link);
+    --bs-btn-border-color: var(--fz-control-border);
+    --bs-btn-hover-color: var(--fz-link-hover);
+    --bs-btn-hover-bg: var(--fz-surface-raised);
+    --bs-btn-hover-border-color: var(--fz-link);
+    --bs-btn-active-color: var(--fz-link-hover);
+    --bs-btn-active-bg: var(--fz-neutral-surface);
+    --bs-btn-active-border-color: var(--fz-link);
+    --bs-btn-disabled-color: var(--fz-muted);
+    --bs-btn-disabled-border-color: var(--fz-control-border);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) :is(.form-control, .form-select) {
+    min-width: 0;
+    border-radius: .375rem;
+    border-color: var(--fz-control-border);
+    background-color: var(--fz-field);
+    font-size: 1rem;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .form-select {
+    --bs-form-select-bg-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23d4e3f4' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) :is(.form-control, .form-select):disabled {
+    background-color: var(--fz-surface-raised);
+    color: var(--fz-muted);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) :is(.form-control, .form-select):focus {
+    border-color: var(--fz-link);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .input-validation-error {
+    border-color: var(--fz-danger);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .form-label {
+    margin-bottom: .3rem;
+    font-size: var(--fz-text-small);
+    font-weight: 600;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) form[method="get"] {
+    max-width: 100%;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) form[method="get"] :is(.form-control, .form-select) {
+    width: auto;
+    max-inline-size: 100%;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-card form[method="post"] .mb-3 {
+    margin-bottom: .75rem !important;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-breadcrumb {
+    padding-block: .1rem;
+    color: var(--fz-muted);
+    font-size: var(--fz-text-small);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .fz-description {
+    min-width: 10rem;
+    overflow-wrap: anywhere;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) :is(.badge, .fz-status, .fz-duration, .fz-pill) {
+    display: inline-block;
+    padding: .3rem .55rem;
+    border-radius: 999px;
+    font-size: var(--fz-text-caption);
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .badge.bg-success {
+    background-color: var(--fz-success-surface) !important;
+    color: var(--fz-green);
+}
+
+:is(.fz-members, .fz-plans, .fz-tc) .badge.bg-secondary {
+    background-color: var(--fz-neutral-surface) !important;
+    color: var(--fz-muted);
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+
+    :root {
+        --fz-banner-padding: clamp(1.25rem, 3vh, 2.25rem);
+        --fz-banner-title: clamp(2.25rem, 3.35vw, 3.25rem);
+        --fz-banner-gap: 1rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    main > :is(.fz-members, .fz-plans, .fz-tc) > :is(.fz-breadcrumb, .nav-pills):has(+ .fz-hero) {
+        inset-inline-start: var(--fz-section-gutter);
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc) > .fz-breadcrumb + .fz-hero {
+        padding-block-start: calc(var(--fz-banner-padding) + 2rem);
+    }
+}
+
+@media (min-width: 768px) and (max-height: 820px) {
+    :root {
+        --fz-banner-padding: .875rem;
+        --fz-banner-title: clamp(2rem, 3vw, 2.625rem);
+        --fz-banner-gap: .75rem;
+    }
+}
+
+@media (min-width: 992px) and (max-height: 740px) {
+    :root {
+        --fz-banner-padding: .6rem;
+        --fz-banner-gap: .625rem;
+    }
+}
+
+@media (max-width: 991.98px) {
+    body > header .navbar-nav {
+        padding-top: .5rem;
+    }
+
+    body > header .navbar-nav .nav-link {
+        min-height: 44px;
+        margin-inline: 0;
+    }
+}
+
+@media (min-width: 992px) and (min-height: 680px) {
+    body:has(main > :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive) {
+        height: 100dvh;
+    }
+
+    body > .container:has(main > :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive),
+    main:has(> :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive),
+    :is(.fz-members, .fz-plans, .fz-tc):has(> .fz-card > .table-responsive) {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        min-height: 0;
+    }
+
+    main:has(> :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive) {
+        padding-bottom: .75rem !important;
+        overflow: auto;
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc):has(> .fz-card > .table-responsive) > :not(.fz-card),
+    :is(.fz-members, .fz-plans, .fz-tc) > .fz-card:has(> .table-responsive) > :not(.table-responsive) {
+        flex-shrink: 0;
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc) > .fz-card:has(> .table-responsive) {
+        display: flex;
+        flex-direction: column;
+        min-height: 10rem;
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive {
+        min-height: 0;
+        overflow: auto;
+        scroll-padding-block-start: 2.25rem;
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc) > .fz-card > .table-responsive th {
+        position: sticky;
+        z-index: 1;
+        top: 0;
+    }
+}
+
+@media (min-width: 992px) and (max-height: 820px) {
+    :is(.fz-members, .fz-plans, .fz-tc) .fz-card form[method="post"] .mb-3 {
+        margin-bottom: .6rem !important;
+    }
+}
+
+@media (min-width: 992px) and (max-height: 780px) {
+    main:has(.fz-card > .card-body > form[method="post"]) {
+        padding-bottom: .5rem !important;
+    }
+
+    .fz-card > .card-body.p-4:has(> form[method="post"]) {
+        padding: .6rem 1rem !important;
+    }
+
+    :is(.fz-members, .fz-plans, .fz-tc) .fz-card form[method="post"] .mb-3 {
+        margin-bottom: .4rem !important;
+    }
+
+    .fz-card form[method="post"] .form-label {
+        margin-bottom: .2rem;
+    }
+
+    .fz-card form[method="post"] :is(.form-control, .form-select) {
+        padding-block: .325rem;
+    }
+}
+

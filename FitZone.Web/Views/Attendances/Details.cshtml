@@ -1,0 +1,35 @@
+﻿@model Attendance
+@{
+    ViewData["Title"] = "Attendance Details";
+}
+@functions {
+    private static string Duration(Attendance a)
+    {
+        if (a.CheckOutTime is null) return "Still in gym";
+        var span = a.CheckOutTime.Value - a.CheckInTime;
+        return $"{(int)span.TotalHours}h {span.Minutes:D2}m";
+    }
+}
+<link rel="stylesheet" href="~/css/membership-plans.css" asp-append-version="true" />
+<section class="fz-plans pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Attendance</a> / Details</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Attendance Details</h1><p>Visit record for @(Model.Member?.FullName ?? "member").</p></div>
+    <div class="fz-card mb-3" style="max-width: 700px">
+        <div class="card-body p-4">
+            <dl class="row mb-0">
+                <dt class="col-sm-4">Member</dt>
+                <dd class="col-sm-8">@(Model.Member?.FullName ?? "—")</dd>
+                <dt class="col-sm-4">Email</dt>
+                <dd class="col-sm-8">@(Model.Member?.Email ?? "—")</dd>
+                <dt class="col-sm-4">Check-in Time</dt>
+                <dd class="col-sm-8">@Model.CheckInTime.ToString("dd MMM yyyy, hh:mm tt")</dd>
+                <dt class="col-sm-4">Check-out Time</dt>
+                <dd class="col-sm-8">@(Model.CheckOutTime?.ToString("dd MMM yyyy, hh:mm tt") ?? "—")</dd>
+                <dt class="col-sm-4">Duration</dt>
+                <dd class="col-sm-8">@Duration(Model)</dd>
+            </dl>
+        </div>
+    </div>
+    <a asp-action="Edit" asp-route-id="@Model.AttendanceId" class="btn btn-success">Edit</a>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+</section>

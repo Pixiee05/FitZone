@@ -1,0 +1,10 @@
+.fz-plans .fz-price {
+    color: var(--fz-text);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.fz-plans .fz-duration {
+    background: var(--fz-neutral-surface);
+    color: var(--fz-muted);
+}

@@ -1,0 +1,43 @@
+@model TrainingClass
+<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+<div class="mb-3">
+    <label asp-for="ClassName" class="form-label"></label>
+    <input asp-for="ClassName" class="form-control" placeholder="e.g. Morning HIIT" maxlength="100" />
+    <span asp-validation-for="ClassName" class="text-danger"></span>
+</div>
+<div class="row">
+    <div class="col-sm-6 mb-3">
+        <label asp-for="ScheduleDateTime" class="form-label"></label>
+        <input asp-for="ScheduleDateTime" type="datetime-local" class="form-control" />
+        <span asp-validation-for="ScheduleDateTime" class="text-danger"></span>
+    </div>
+    <div class="col-sm-6 mb-3">
+        <label asp-for="TrainerId" class="form-label"></label>
+        <select asp-for="TrainerId" asp-items="ViewBag.TrainerId" class="form-select">
+            <option value="">-- Unassigned --</option>
+        </select>
+        <span asp-validation-for="TrainerId" class="text-danger"></span>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-4 mb-3">
+        <label asp-for="DurationMinutes" class="form-label"></label>
+        <input asp-for="DurationMinutes" type="number" min="15" max="240" step="5" class="form-control" />
+        <span asp-validation-for="DurationMinutes" class="text-danger"></span>
+    </div>
+    <div class="col-sm-4 mb-3">
+        <label asp-for="Capacity" class="form-label"></label>
+        <input asp-for="Capacity" type="number" min="1" max="100" class="form-control" />
+        <span asp-validation-for="Capacity" class="text-danger"></span>
+    </div>
+    <div class="col-sm-4 mb-3">
+        <label asp-for="Location" class="form-label"></label>
+        <input asp-for="Location" class="form-control" maxlength="100" placeholder="e.g. Studio A" />
+        <span asp-validation-for="Location" class="text-danger"></span>
+    </div>
+</div>
+<div class="mb-3">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="3" maxlength="250" placeholder="What members will do in this class"></textarea>
+    <span asp-validation-for="Description" class="text-danger"></span>
+</div>

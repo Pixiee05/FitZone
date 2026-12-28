@@ -1,0 +1,82 @@
+@model IEnumerable<TrainingClass>
+@{
+    ViewData["Title"] = "Training Classes";
+    var classes = Model.ToList();
+    var search = ViewData["Search"] as string;
+    var upcomingOnly = ViewData["UpcomingOnly"] as bool? ?? false;
+    int Taken(TrainingClass c) => c.ClassBookings?.Count(b => b.Status != "Cancelled") ?? 0;
+    var upcoming = classes.Count(c => c.ScheduleDateTime >= DateTime.Now);
+    var full = classes.Count(c => Taken(c) >= c.Capacity);
+}
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <partial name="_TrainerClassNav" />
+    <div class="fz-hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="fz-kicker">FitZone / Trainer &amp; Class</div>
+            <h1>Training Classes</h1>
+            <p>Schedule sports and fitness classes and track how full they are.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-light fw-semibold px-3 py-2">+ Add New Class</a>
+    </div>
+    @if (TempData["Success"] is string message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Classes displayed</span><strong>@classes.Count</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Upcoming classes</span><strong>@upcoming</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Fully booked</span><strong>@full</strong></div></div>
+    </div>
+    <div class="fz-card">
+        <div class="p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div><h2 class="h5 mb-1">Class schedule</h2><p class="small text-muted mb-0">Sorted by date and time.</p></div>
+            <form asp-action="Index" method="get" class="d-flex flex-wrap align-items-center gap-2">
+                <label for="search" class="visually-hidden">Search classes</label>
+                <input id="search" name="search" value="@search" class="form-control" style="max-width: 230px" placeholder="Class, trainer or location" />
+                <div class="form-check ms-1">
+                    <input class="form-check-input" type="checkbox" id="upcomingOnly" name="upcomingOnly" value="true" @(upcomingOnly ? "checked" : "") />
+                    <label class="form-check-label small" for="upcomingOnly">Upcoming only</label>
+                </div>
+                <button class="btn btn-outline-success" type="submit">Search</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th scope="col">Class</th><th scope="col">Schedule</th><th scope="col">Trainer</th><th scope="col">Location</th><th scope="col">Slots</th><th scope="col">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var c in classes)
+                    {
+                        var taken = Taken(c);
+                        var pct = c.Capacity == 0 ? 100 : Math.Min(100, taken * 100 / c.Capacity);
+                        var isFull = taken >= c.Capacity;
+                        var isPast = c.ScheduleDateTime < DateTime.Now;
+                        <tr class="@(isPast ? "text-muted" : "")">
+                            <td class="fw-semibold">@c.ClassName @if (isPast) { <span class="fz-pill is-muted ms-1">Past</span> }</td>
+                            <td class="text-nowrap">@c.ScheduleDateTime.ToString("ddd, dd MMM yyyy")<br /><small>@c.ScheduleDateTime.ToString("h:mm tt") · @c.DurationMinutes min</small></td>
+                            <td>@(c.Trainer?.FullName ?? "Unassigned")</td>
+                            <td>@(c.Location ?? "—")</td>
+                            <td>
+                                <div class="small mb-1">@taken / @c.Capacity @if (isFull) { <span class="fz-pill is-full ms-1">FULL</span> }</div>
+                                <div class="fz-progress @(isFull ? "is-full" : "")"><div style="width:@pct%"></div></div>
+                            </td>
+                            <td><div class="d-flex flex-wrap gap-1">
+                                <a asp-action="Details" asp-route-id="@c.TrainingClassId" class="btn btn-sm btn-outline-secondary">Details</a>
+                                <a asp-action="Edit" asp-route-id="@c.TrainingClassId" class="btn btn-sm btn-outline-success">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@c.TrainingClassId" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div></td>
+                        </tr>
+                    }
+                    @if (classes.Count == 0)
+                    {
+                        <tr><td colspan="6" class="text-center py-5"><h3 class="h5">No classes found</h3><p class="text-muted mb-3">@(string.IsNullOrWhiteSpace(search) && !upcomingOnly ? "Schedule your first class to get started." : "Try a different search.")</p>
+                        @if (string.IsNullOrWhiteSpace(search) && !upcomingOnly) { <a asp-action="Create" class="btn btn-success">Add a class</a> }
+                        else { <a asp-action="Index" class="btn btn-outline-secondary">Clear search</a> }
+                        </td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

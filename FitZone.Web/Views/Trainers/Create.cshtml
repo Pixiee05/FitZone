@@ -1,0 +1,18 @@
+@model Trainer
+@{ ViewData["Title"] = "Add Trainer"; }
+<partial name="_TrainerClassStyles" />
+<section class="fz-tc pb-4">
+    <div class="fz-breadcrumb"><a asp-action="Index">Trainers</a> / Create</div>
+    <div class="fz-hero"><div class="fz-kicker">FitZone / Trainer &amp; Class</div><h1 class="h2">Add Trainer</h1><p>Register a new coach.</p></div>
+    <div class="fz-card" style="max-width: 700px">
+        <div class="card-body p-4">
+            <form asp-action="Create" method="post">
+                
+                <partial name="_TrainerFields" model="Model" />
+                <button type="submit" class="btn btn-success">Create Trainer</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

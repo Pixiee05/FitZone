@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitZone.Mobile.Views.MemberFormPage"
+             Title="Member">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" FontSize="14" />
+            <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" Color="{StaticResource Primary}" />
+
+            <Label Text="Full name *" FontAttributes="Bold" />
+            <Entry x:Name="NameEntry" Placeholder="e.g. Ahmad Firdaus bin Ali" MaxLength="100" />
+
+            <Label Text="Email *" FontAttributes="Bold" />
+            <Entry x:Name="EmailEntry" Placeholder="name@example.com" Keyboard="Email" MaxLength="100" />
+
+            <Label Text="Phone number *" FontAttributes="Bold" />
+            <Entry x:Name="PhoneEntry" Placeholder="012-3456789" Keyboard="Telephone" MaxLength="20" />
+
+            <Label Text="Gender" FontAttributes="Bold" />
+            <Picker x:Name="GenderPicker" Title="Gender" />
+
+            <HorizontalStackLayout Spacing="4">
+                <CheckBox x:Name="HasDobCheck" CheckedChanged="OnHasDobChanged" Color="{StaticResource Primary}" />
+                <Label Text="Date of birth" FontAttributes="Bold" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <DatePicker x:Name="DobPicker" Format="dd MMM yyyy" IsEnabled="False" />
+
+            <Label Text="Join date" FontAttributes="Bold" />
+            <DatePicker x:Name="JoinDatePicker" Format="dd MMM yyyy" />
+
+            <Label Text="Status" FontAttributes="Bold" />
+            <Picker x:Name="StatusPicker" Title="Status" />
+
+            <Label Text="Membership plan" FontAttributes="Bold" />
+            <Picker x:Name="PlanPicker" Title="Membership plan" />
+
+            <Label x:Name="StatsLabel" IsVisible="False" FontSize="13" TextColor="{StaticResource Gray500}" Margin="0,6,0,0" />
+
+            <Button x:Name="SaveButton" Text="Save" Clicked="OnSaveClicked" Margin="0,12,0,0" />
+            <Button x:Name="DeleteButton" Text="Delete member" Clicked="OnDeleteClicked" IsVisible="False"
+                    BackgroundColor="{StaticResource FzDangerSurface}" TextColor="{StaticResource FzDanger}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

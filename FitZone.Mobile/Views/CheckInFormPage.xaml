@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FitZone.Mobile.Views.CheckInFormPage"
+             Title="Check-in">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="8">
+
+            <Label x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" FontSize="14" />
+            <ActivityIndicator x:Name="Busy" IsRunning="False" IsVisible="False" Color="{StaticResource Primary}" />
+
+            <Label Text="Member *" FontAttributes="Bold" />
+            <Picker x:Name="MemberPicker" Title="Choose a member" />
+
+            <Label Text="Check-in time *" FontAttributes="Bold" Margin="0,6,0,0" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <DatePicker x:Name="CheckInDatePicker" Format="dd MMM yyyy" />
+                <TimePicker Grid.Column="1" x:Name="CheckInTimePicker" Format="h:mm tt" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="4" Margin="0,6,0,0">
+                <CheckBox x:Name="CheckedOutCheck" CheckedChanged="OnCheckedOutChanged" Color="{StaticResource Primary}" />
+                <Label Text="Member has checked out" FontAttributes="Bold" VerticalOptions="Center" />
+            </HorizontalStackLayout>
+            <Grid x:Name="CheckOutGrid" ColumnDefinitions="*,*" ColumnSpacing="10" IsVisible="False">
+                <DatePicker x:Name="CheckOutDatePicker" Format="dd MMM yyyy" />
+                <TimePicker Grid.Column="1" x:Name="CheckOutTimePicker" Format="h:mm tt" />
+            </Grid>
+
+            <Button x:Name="SaveButton" Text="Save" Clicked="OnSaveClicked" Margin="0,12,0,0" />
+            <Button x:Name="CheckOutNowButton" Text="Check out now" Clicked="OnCheckOutNowClicked" IsVisible="False" />
+            <Button x:Name="DeleteButton" Text="Delete record" Clicked="OnDeleteClicked" IsVisible="False"
+                    BackgroundColor="{StaticResource FzDangerSurface}" TextColor="{StaticResource FzDanger}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

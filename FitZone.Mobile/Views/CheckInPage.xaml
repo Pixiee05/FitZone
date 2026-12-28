@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:FitZone.Mobile.Models"
+             x:Class="FitZone.Mobile.Views.CheckInPage"
+             Title="Check-in">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="16,12,16,0" RowSpacing="10">
+
+        <SearchBar Grid.Row="0" x:Name="Search" Placeholder="Search member name"
+                   SearchButtonPressed="OnSearchPressed" TextChanged="OnSearchTextChanged" />
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <Picker x:Name="StatusFilter" Title="Show" SelectedIndexChanged="OnFilterChanged" />
+            <Button Grid.Column="1" Text="+ Check in" Clicked="OnAddClicked" />
+        </Grid>
+
+        <Label Grid.Row="2" x:Name="SummaryLabel" FontSize="13" TextColor="{StaticResource Gray500}" />
+        <Label Grid.Row="2" x:Name="ErrorLabel" IsVisible="False" TextColor="{StaticResource FzDanger}" />
+
+        <RefreshView Grid.Row="3" x:Name="Refresh" Refreshing="OnRefreshing">
+            <CollectionView x:Name="CheckInList" SelectionMode="Single" SelectionChanged="OnCheckInSelected"
+                            EmptyView="No check-ins found. Tap + Check in to add one.">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Attendance">
+                        <Border Margin="0,0,0,10" Padding="14" Stroke="{StaticResource FzLine}"
+                                BackgroundColor="{StaticResource FzSurface}">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="14" /></Border.StrokeShape>
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="2">
+                                <Label Text="{Binding MemberText}" FontAttributes="Bold" FontSize="16" />
+                                <Border Grid.Column="1" BackgroundColor="{Binding StatusColor}" StrokeThickness="0"
+                                        Padding="10,3" VerticalOptions="Start">
+                                    <Border.StrokeShape><RoundRectangle CornerRadius="10" /></Border.StrokeShape>
+                                    <Label Text="{Binding StatusText}" TextColor="{Binding StatusTextColor}" FontSize="12" />
+                                </Border>
+                                <Label Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding CheckInText}" FontSize="13" />
+                                <Label Grid.Row="2" Text="{Binding CheckOutText}" FontSize="13"
+                                       TextColor="{StaticResource Gray500}" VerticalOptions="Center" />
+                                <Button Grid.Row="2" Grid.Column="1" Text="Check out" Clicked="OnCheckOutClicked"
+                                        IsVisible="{Binding IsInGym}" Padding="12,4" FontSize="13" HeightRequest="36" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+
+</ContentPage>

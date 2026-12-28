@@ -1,0 +1,18 @@
+@model MembershipPlan
+@{ ViewData["Title"] = "Add Membership Plan"; }
+<partial name="_PlanStyles" />
+<section class="fz-plans pb-4">
+<div class="fz-breadcrumb"><a asp-action="Index">Membership Plans</a> / Create</div>
+<div class="fz-hero"><div class="fz-kicker">FitZone / Management</div><h1 class="h2">Add Membership Plan</h1><p>Set up a new fitness package.</p></div>
+<div class="fz-card" style="max-width: 700px">
+    <div class="card-body p-4">
+        <form asp-action="Create"  method="post">
+            
+            <partial name="_PlanFields" model="Model" />
+            <button type="submit" class="btn btn-success">Create Plan</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

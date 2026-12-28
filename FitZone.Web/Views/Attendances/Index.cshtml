@@ -1,0 +1,107 @@
+﻿@model IEnumerable<Attendance>
+@{
+    ViewData["Title"] = "Attendance / Check-in";
+    var records = Model.ToList();
+    var search = ViewData["Search"] as string;
+    var date = ViewData["Date"] as string;
+    var status = ViewData["Status"] as string;
+    var inGymNow = (int)(ViewData["InGymNow"] ?? 0);
+    var todayCount = (int)(ViewData["TodayCount"] ?? 0);
+}
+@functions {
+    private static string Duration(Attendance a)
+    {
+        if (a.CheckOutTime is null) return "—";
+        var span = a.CheckOutTime.Value - a.CheckInTime;
+        return $"{(int)span.TotalHours}h {span.Minutes:D2}m";
+    }
+}
+<link rel="stylesheet" href="~/css/membership-plans.css" asp-append-version="true" />
+<section class="fz-plans pb-4">
+    <div class="fz-hero d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <div class="fz-kicker">FitZone / Management</div>
+            <h1>Attendance / Check-in</h1>
+            <p>Record member check-ins and check-outs at the gym.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-light fw-semibold px-3 py-2">+ New Check-in</a>
+    </div>
+    @if (TempData["Success"] is string message)
+    {
+        <div class="alert alert-success" role="status">@message</div>
+    }
+    <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Currently in gym</span><strong>@inGymNow</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Check-ins today</span><strong>@todayCount</strong></div></div>
+        <div class="col-md-4"><div class="fz-card fz-metric"><span>Records displayed</span><strong>@records.Count</strong></div></div>
+    </div>
+    <div class="fz-card">
+        <div class="p-3 p-md-4 d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div><h2 class="h5 mb-1">Attendance log</h2><p class="small text-muted mb-0">Search by member, date or status.</p></div>
+            <form asp-action="Index" method="get" class="d-flex flex-wrap gap-2">
+                <label for="search" class="visually-hidden">Search member</label>
+                <input id="search" name="search" value="@search" class="form-control" style="max-width: 200px" placeholder="Member name" />
+                <label for="date" class="visually-hidden">Date</label>
+                <input id="date" name="date" type="date" value="@date" class="form-control" style="max-width: 170px" />
+                <label for="status" class="visually-hidden">Status</label>
+                <select id="status" name="status" class="form-select" style="max-width: 150px">
+                    <option value="" selected="@(string.IsNullOrEmpty(status))">All status</option>
+                    <option value="in" selected="@(status == "in")">In gym</option>
+                    <option value="out" selected="@(status == "out")">Checked out</option>
+                </select>
+                <button class="btn btn-outline-success" type="submit">Filter</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </form>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th scope="col">Member</th><th scope="col">Check-in</th><th scope="col">Check-out</th><th scope="col">Duration</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var a in records)
+                    {
+                        <tr>
+                            <td class="fw-semibold">@(a.Member?.FullName ?? "—")</td>
+                            <td>@a.CheckInTime.ToString("dd MMM yyyy, hh:mm tt")</td>
+                            <td>@(a.CheckOutTime?.ToString("dd MMM yyyy, hh:mm tt") ?? "—")</td>
+                            <td>@Duration(a)</td>
+                            <td>
+                                @if (a.CheckOutTime is null)
+                                {
+                                    <span class="badge bg-success">In gym</span>
+                                }
+                                else
+                                {
+
+                                    <span class="badge bg-secondary">Checked out</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1">
+                                    @if (a.CheckOutTime is null)
+                                    {
+                                        <form asp-action="CheckOut" asp-route-id="@a.AttendanceId" method="post" class="d-inline">
+                                            <button type="submit" class="btn btn-sm btn-success">Check out</button>
+                                        </form>
+                                    }
+                                    <a asp-action="Details" asp-route-id="@a.AttendanceId" class="btn btn-sm btn-outline-secondary">Details</a>
+                                    <a asp-action="Edit" asp-route-id="@a.AttendanceId" class="btn btn-sm btn-outline-success">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@a.AttendanceId" class="btn btn-sm btn-outline-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (records.Count == 0)
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <h3 class="h5">No attendance records found</h3>
+                                <p class="text-muted mb-3">Record a member check-in to get started, or change the filter.</p>
+                                <a asp-action="Create" class="btn btn-success">New check-in</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
